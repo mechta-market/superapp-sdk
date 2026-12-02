@@ -13,7 +13,7 @@ import { type BrowserOptions, type Capabilities, type CameraOptions, type ErrorC
 import { SuperAppError } from './fallback';
 export * from './contract';
 export { SuperAppError };
-export declare const VERSION = "1.9.0";
+export declare const VERSION = "1.10.0";
 /**
  * Ошибка от SDK (с `code` из контракта), при `code` — ещё и с этим кодом (одним из них).
  * Для `catch`: TypeScript не знает, чем отклонён промис, а после проверки `e.code` —
@@ -138,6 +138,22 @@ export declare const superapp: {
          * мини-приложение закрыли или скрыли
          */
         secure: (enabled: boolean) => Promise<void>;
+    };
+    storage: {
+        /**
+         * Значение, сохранённое `setSecureValue` (null — нет). Хранится в супер-аппе отдельно для
+         * мини-приложения и пользователя: не пропадает при очистке данных сайта, другому
+         * сотруднику на том же телефоне не видно. Ключ — латиница, цифры, `.`, `_`, `-`.
+         *
+         *   const token = await superapp.storage.getSecureValue('device.token')
+         */
+        getSecureValue: (key: string) => Promise<string | null>;
+        /**
+         * Сохранить строку по ключу (до 64 КБ); null — удалить. Объекты — через JSON.stringify.
+         *
+         *   await superapp.storage.setSecureValue('device.token', token)
+         */
+        setSecureValue: (key: string, value: string | null) => Promise<void>;
     };
     network: {
         /** Есть ли сеть и какая: wifi, cellular, none, unknown */

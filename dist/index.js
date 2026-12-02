@@ -253,7 +253,7 @@ function webOpenBrowser(options) {
 }
 
 // src/index.ts
-var VERSION = "1.9.0";
+var VERSION = "1.10.0";
 var errorCodes = new Set(ERROR_CODES);
 function isSuperAppError(e, code) {
   const raw = e instanceof Error ? e.code : void 0;
@@ -407,7 +407,9 @@ var sinceCapabilities = [
   "network.status",
   "file.save",
   "browser.open",
-  "screen.secure"
+  "screen.secure",
+  "storage.get",
+  "storage.set"
 ];
 async function supports(method) {
   if (hasWebFallback(method)) return true;
@@ -517,6 +519,22 @@ var superapp = {
      * мини-приложение закрыли или скрыли
      */
     secure: (enabled) => call("screen.secure", { enabled })
+  },
+  storage: {
+    /**
+     * Значение, сохранённое `setSecureValue` (null — нет). Хранится в супер-аппе отдельно для
+     * мини-приложения и пользователя: не пропадает при очистке данных сайта, другому
+     * сотруднику на том же телефоне не видно. Ключ — латиница, цифры, `.`, `_`, `-`.
+     *
+     *   const token = await superapp.storage.getSecureValue('device.token')
+     */
+    getSecureValue: async (key) => (await call("storage.get", { key })).value,
+    /**
+     * Сохранить строку по ключу (до 64 КБ); null — удалить. Объекты — через JSON.stringify.
+     *
+     *   await superapp.storage.setSecureValue('device.token', token)
+     */
+    setSecureValue: (key, value) => call("storage.set", { key, value })
   },
   network: {
     /** Есть ли сеть и какая: wifi, cellular, none, unknown */

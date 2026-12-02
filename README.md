@@ -67,6 +67,8 @@ await superapp.theme.get()                        // { scheme: 'light' | 'dark',
 superapp.theme.apply()                            // тема на <html>: --superapp-primary, … и смена
 await superapp.close()                            // закрыть мини-приложение
 await superapp.screen.secure(true)                // запрет скриншотов (QR оплаты); false — снять. Только в приложении
+await superapp.storage.setSecureValue('key', 'v')  // сохранить строку в супер-аппе (null — удалить)
+await superapp.storage.getSecureValue('key')       // → 'v' | null. Своё у приложения и пользователя
 
 await superapp.supports('scanner.scan')           // true — сработает здесь (супер-апп или веб-вариант)
 await superapp.capabilities()                     // { protocol, platform, native, methods, events, granted } | null

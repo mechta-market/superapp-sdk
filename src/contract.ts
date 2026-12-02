@@ -193,6 +193,21 @@ export interface SecureOptions {
   enabled: boolean
 }
 
+/**
+ * Хранилище мини-приложения в супер-аппе (`storage.get` / `storage.set`): строки по ключу.
+ * Своё у каждого мини-приложения и каждого пользователя — чужие значения не видны.
+ * Ключ — латиница, цифры, `.`, `_`, `-`, до 128 символов; значение — до 64 КБ.
+ */
+export interface StorageGetOptions {
+  key: string
+}
+
+export interface StorageSetOptions {
+  key: string
+  /** null — удалить */
+  value: string | null
+}
+
 // ---------------------------------------------------------------------------
 // Методы и события
 // ---------------------------------------------------------------------------
@@ -215,6 +230,8 @@ export interface Methods {
   'file.save': { args: SaveFileOptions, result: void }
   'browser.open': { args: BrowserOptions, result: void }
   'screen.secure': { args: SecureOptions, result: void }
+  'storage.get': { args: StorageGetOptions, result: { value: string | null } }
+  'storage.set': { args: StorageSetOptions, result: void }
 }
 
 export type MethodName = keyof Methods

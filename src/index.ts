@@ -63,7 +63,7 @@ import {
 export * from './contract'
 export { SuperAppError }
 
-export const VERSION = '1.9.0'
+export const VERSION = '1.10.0'
 
 const errorCodes = new Set<string>(ERROR_CODES)
 
@@ -280,7 +280,8 @@ const nativeOnly: MethodName[] = [
 /** Методы, которых нет у супер-аппа, не сообщающего возможности (до SDK 1.2) */
 const sinceCapabilities: MethodName[] = [
   'app.capabilities', 'share.open', 'file.pick', 'theme.get',
-  'app.openSettings', 'network.status', 'file.save', 'browser.open', 'screen.secure'
+  'app.openSettings', 'network.status', 'file.save', 'browser.open', 'screen.secure',
+  'storage.get', 'storage.set'
 ]
 
 /** Сработает ли метод здесь — через супер-апп или веб-вариант SDK. */
@@ -423,6 +424,25 @@ export const superapp = {
      * мини-приложение закрыли или скрыли
      */
     secure: (enabled: boolean): Promise<void> => call('screen.secure', { enabled })
+  },
+
+  storage: {
+    /**
+     * Значение, сохранённое `setSecureValue` (null — нет). Хранится в супер-аппе отдельно для
+     * мини-приложения и пользователя: не пропадает при очистке данных сайта, другому
+     * сотруднику на том же телефоне не видно. Ключ — латиница, цифры, `.`, `_`, `-`.
+     *
+     *   const token = await superapp.storage.getSecureValue('device.token')
+     */
+    getSecureValue: async (key: string): Promise<string | null> =>
+      (await call('storage.get', { key })).value,
+    /**
+     * Сохранить строку по ключу (до 64 КБ); null — удалить. Объекты — через JSON.stringify.
+     *
+     *   await superapp.storage.setSecureValue('device.token', token)
+     */
+    setSecureValue: (key: string, value: string | null): Promise<void> =>
+      call('storage.set', { key, value })
   },
 
   network: {
