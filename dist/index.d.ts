@@ -13,7 +13,7 @@ import { type BrowserOptions, type Capabilities, type CameraOptions, type ErrorC
 import { SuperAppError } from './fallback';
 export * from './contract';
 export { SuperAppError };
-export declare const VERSION = "1.8.0";
+export declare const VERSION = "1.9.0";
 /**
  * Ошибка от SDK (с `code` из контракта), при `code` — ещё и с этим кодом (одним из них).
  * Для `catch`: TypeScript не знает, чем отклонён промис, а после проверки `e.code` —
@@ -129,6 +129,15 @@ export declare const superapp: {
          *   await superapp.file.save(pdf, 'check-42.pdf')
          */
         save: (data: Blob, name?: string) => Promise<void>;
+    };
+    screen: {
+        /**
+         * Запретить (`true`) или разрешить (`false`) скриншоты и запись экрана — на время экрана
+         * с секретом (QR оплаты, код). Только в мобильном приложении: Android — скриншот чёрный,
+         * iOS — в переключателе приложений содержимое скрыто. Супер-апп снимает запрет сам, когда
+         * мини-приложение закрыли или скрыли
+         */
+        secure: (enabled: boolean) => Promise<void>;
     };
     network: {
         /** Есть ли сеть и какая: wifi, cellular, none, unknown */

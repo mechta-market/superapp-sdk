@@ -63,7 +63,7 @@ import {
 export * from './contract'
 export { SuperAppError }
 
-export const VERSION = '1.8.0'
+export const VERSION = '1.9.0'
 
 const errorCodes = new Set<string>(ERROR_CODES)
 
@@ -275,12 +275,12 @@ function hasWebFallback(method: MethodName): boolean {
 /** Без супер-аппа веб-версии старого образца: только нативные методы недоступны. */
 const nativeOnly: MethodName[] = [
   'camera.take', 'geolocation.current', 'scanner.scan', 'push.status', 'file.pick',
-  'app.openSettings', 'file.save', 'browser.open'
+  'app.openSettings', 'file.save', 'browser.open', 'screen.secure'
 ]
 /** Методы, которых нет у супер-аппа, не сообщающего возможности (до SDK 1.2) */
 const sinceCapabilities: MethodName[] = [
   'app.capabilities', 'share.open', 'file.pick', 'theme.get',
-  'app.openSettings', 'network.status', 'file.save', 'browser.open'
+  'app.openSettings', 'network.status', 'file.save', 'browser.open', 'screen.secure'
 ]
 
 /** Сработает ли метод здесь — через супер-апп или веб-вариант SDK. */
@@ -413,6 +413,16 @@ export const superapp = {
       const fileName = name || (typeof File !== 'undefined' && data instanceof File ? data.name : '') || 'file'
       return withFallback('file.save', { name: fileName, dataUrl: await blobDataUrl(data) }, webSaveFile)
     }
+  },
+
+  screen: {
+    /**
+     * Запретить (`true`) или разрешить (`false`) скриншоты и запись экрана — на время экрана
+     * с секретом (QR оплаты, код). Только в мобильном приложении: Android — скриншот чёрный,
+     * iOS — в переключателе приложений содержимое скрыто. Супер-апп снимает запрет сам, когда
+     * мини-приложение закрыли или скрыли
+     */
+    secure: (enabled: boolean): Promise<void> => call('screen.secure', { enabled })
   },
 
   network: {

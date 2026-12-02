@@ -253,7 +253,7 @@ function webOpenBrowser(options) {
 }
 
 // src/index.ts
-var VERSION = "1.8.0";
+var VERSION = "1.9.0";
 var errorCodes = new Set(ERROR_CODES);
 function isSuperAppError(e, code) {
   const raw = e instanceof Error ? e.code : void 0;
@@ -395,7 +395,8 @@ var nativeOnly = [
   "file.pick",
   "app.openSettings",
   "file.save",
-  "browser.open"
+  "browser.open",
+  "screen.secure"
 ];
 var sinceCapabilities = [
   "app.capabilities",
@@ -405,7 +406,8 @@ var sinceCapabilities = [
   "app.openSettings",
   "network.status",
   "file.save",
-  "browser.open"
+  "browser.open",
+  "screen.secure"
 ];
 async function supports(method) {
   if (hasWebFallback(method)) return true;
@@ -506,6 +508,15 @@ var superapp = {
       const fileName = name || (typeof File !== "undefined" && data instanceof File ? data.name : "") || "file";
       return withFallback("file.save", { name: fileName, dataUrl: await blobDataUrl(data) }, webSaveFile);
     }
+  },
+  screen: {
+    /**
+     * Запретить (`true`) или разрешить (`false`) скриншоты и запись экрана — на время экрана
+     * с секретом (QR оплаты, код). Только в мобильном приложении: Android — скриншот чёрный,
+     * iOS — в переключателе приложений содержимое скрыто. Супер-апп снимает запрет сам, когда
+     * мини-приложение закрыли или скрыли
+     */
+    secure: (enabled) => call("screen.secure", { enabled })
   },
   network: {
     /** Есть ли сеть и какая: wifi, cellular, none, unknown */

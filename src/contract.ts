@@ -188,6 +188,11 @@ export interface BrowserOptions {
   mode?: 'system' | 'inapp' | 'external'
 }
 
+/** Запрет скриншотов и записи экрана, пока открыт экран с секретом (QR оплаты, код) */
+export interface SecureOptions {
+  enabled: boolean
+}
+
 // ---------------------------------------------------------------------------
 // Методы и события
 // ---------------------------------------------------------------------------
@@ -209,6 +214,7 @@ export interface Methods {
   'network.status': { args: NoArgs, result: NetworkStatus }
   'file.save': { args: SaveFileOptions, result: void }
   'browser.open': { args: BrowserOptions, result: void }
+  'screen.secure': { args: SecureOptions, result: void }
 }
 
 export type MethodName = keyof Methods

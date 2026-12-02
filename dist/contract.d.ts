@@ -155,6 +155,10 @@ export interface BrowserOptions {
      */
     mode?: 'system' | 'inapp' | 'external';
 }
+/** Запрет скриншотов и записи экрана, пока открыт экран с секретом (QR оплаты, код) */
+export interface SecureOptions {
+    enabled: boolean;
+}
 export interface Methods {
     'app.close': {
         args: NoArgs;
@@ -220,6 +224,10 @@ export interface Methods {
     };
     'browser.open': {
         args: BrowserOptions;
+        result: void;
+    };
+    'screen.secure': {
+        args: SecureOptions;
         result: void;
     };
 }

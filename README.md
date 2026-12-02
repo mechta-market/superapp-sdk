@@ -21,7 +21,7 @@ SDK для мини-приложений, которые открываются 
 Ставится из этого репозитория по тегу версии, доступ не нужен:
 
 ```bash
-pnpm add github:mechta-market/superapp-sdk#v1.8.0
+pnpm add github:mechta-market/superapp-sdk#v1.9.0
 ```
 
 - Тег `vX.Y.Z` фиксирует версию.
@@ -66,6 +66,7 @@ await superapp.platform()                         // { platform: 'ios' | 'androi
 await superapp.theme.get()                        // { scheme: 'light' | 'dark', colors: { primary, … } }
 superapp.theme.apply()                            // тема на <html>: --superapp-primary, … и смена
 await superapp.close()                            // закрыть мини-приложение
+await superapp.screen.secure(true)                // запрет скриншотов (QR оплаты); false — снять. Только в приложении
 
 await superapp.supports('scanner.scan')           // true — сработает здесь (супер-апп или веб-вариант)
 await superapp.capabilities()                     // { protocol, platform, native, methods, events, granted } | null
